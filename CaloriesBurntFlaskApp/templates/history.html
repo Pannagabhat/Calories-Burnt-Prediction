@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Prediction History</title>
+    <style>
+        body { font-family: Arial; background: #f0f0f0; padding: 30px; }
+        table { background: white; border-radius: 10px; margin: auto; box-shadow: 0 0 10px rgba(0,0,0,0.2); width: 90%; border-collapse: collapse; }
+        th, td { padding: 10px; border-bottom: 1px solid #ddd; text-align: center; }
+        th { background: #007bff; color: white; }
+        tr:last-child td { border-bottom: none; }
+    </style>
+</head>
+<body>
+<h2 style="text-align: center;">Prediction History</h2>
+<table>
+    <tr>
+        <th>Date/Time</th>
+        <th>Age</th>
+        <th>Gender</th>
+        <th>Height</th>
+        <th>Weight</th>
+        <th>Duration</th>
+        <th>Heart Rate</th>
+        <th>Body Temp</th>
+        <th>Calories Burnt</th>
+    </tr>
+    {% for p in predictions %}
+    <tr>
+        <td>{{ p[8] }}</td>
+        <td>{{ p[0] }}</td>
+        <td>{% if p[1] == 1 %}Male{% else %}Female{% endif %}</td>
+        <td>{{ p[2] }}</td>
+        <td>{{ p[3] }}</td>
+        <td>{{ p[4] }}</td>
+        <td>{{ p[5] }}</td>
+        <td>{{ p[6] }}</td>
+        <td>{{ p[7]|round(2) }}</td>
+    </tr>
+    {% endfor %}
+</table>
+<p style="text-align:center;"><a href="/profile">Back to Profile</a> | <a href="/">Home</a></p>
+</body>
+</html>

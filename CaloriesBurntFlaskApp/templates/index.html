@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Calories Burnt Predictor</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(120deg, #e0eafc 0%, #cfdef3 100%);
+            padding: 0;
+            margin: 0;
+        }
+        .navbar {
+            background: #007bff;
+            color: white;
+            padding: 15px 0;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+            transition: color 0.2s;
+        }
+        .navbar a:hover {
+            color: #ffd700;
+        }
+        .container {
+            max-width: 600px;
+            margin: 40px auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.12);
+            padding: 32px 24px 24px 24px;
+        }
+        h2 {
+            text-align: center;
+            color: #007bff;
+            margin-bottom: 24px;
+        }
+        form {
+            margin-top: 10px;
+        }
+        input, select, button {
+            width: 100%;
+            margin: 10px 0;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+            font-size: 16px;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: #007bff;
+        }
+        button {
+            background: linear-gradient(90deg, #28a745 0%, #218838 100%);
+            color: white;
+            border: none;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(40,167,69,0.08);
+            transition: background 0.2s;
+        }
+        button:hover {
+            background: linear-gradient(90deg, #218838 0%, #28a745 100%);
+        }
+        .result {
+            font-size: 22px;
+            margin-top: 24px;
+            text-align: center;
+            color: #28a745;
+            font-weight: bold;
+        }
+        .profile-btn {
+            display: inline-block;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 24px;
+            font-size: 16px;
+            font-weight: bold;
+            margin: 10px auto 0 auto;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,123,255,0.08);
+            transition: background 0.2s;
+        }
+        .profile-btn:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+<div class="navbar">
+    {% if logged_in %}
+        <span>Welcome, {{ session.username }}!</span>
+        <a href="/profile">Profile</a>
+        <a href="/logout">Logout</a>
+    {% else %}
+        <a href="/login">Login</a> | <a href="/signup">Signup</a>
+    {% endif %}
+</div>
+<div class="container">
+    <h2>Calories Burnt Prediction</h2>
+    <form id="caloriesForm">
+    <input type="number" name="Age" placeholder="Age" required />
+    <select name="Gender" required>
+        <option value="">Select Gender</option>
+        <option value="male">Male</option>
+        <option value="female">Female</option>
+    </select>
+    <input type="number" step="0.1" name="Height" placeholder="Height (cm)" required />
+    <input type="number" step="0.1" name="Weight" placeholder="Weight (kg)" required />
+    <input type="number" step="0.1" name="Duration" placeholder="Duration (minutes)" required />
+    <input type="number" step="0.1" name="Heart_Rate" placeholder="Heart Rate" required />
+    <input type="number" step="0.1" name="Body_Temp" placeholder="Body Temperature (°C)" required />
+    <button type="submit">Predict</button>
+</form>
+
+    <div class="result" id="result"></div>
+</div>
+    {% if logged_in %}
+        <a href="/profile" class="profile-btn">Go to Profile</a>
+    <a href="/visualization" class="profile-btn" style="background:#007bff;margin-top:10px;">View Visualization</a>
+    <a href="/leaderboard" class="profile-btn" style="background:#28a745;margin-top:10px;">Leaderboard</a>
+    {% endif %}
+</div>
+
+<script>
+document.getElementById('caloriesForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const formData = new FormData(this);
+    const data = {};
+    formData.forEach((value, key) => data[key] = value);
+
+    const response = await fetch('/predict', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+    });
+
+    const result = await response.json();
+    console.log(result);
+    document.getElementById('result').innerText = `Predicted Calories Burnt: ${result.prediction} kcal`;
+});
+</script>
+</body>
+</html>

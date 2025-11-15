@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Leaderboard</title>
+    <style>
+        body { font-family: Arial; background: #f0f0f0; padding: 30px; }
+        .container { max-width: 700px; margin: 40px auto; background: white; border-radius: 16px; box-shadow: 0 4px 24px rgba(0,0,0,0.12); padding: 32px 24px 24px 24px; }
+        h2 { text-align: center; color: #007bff; margin-bottom: 24px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 12px; border-bottom: 1px solid #ddd; text-align: center; }
+        th { background: #007bff; color: white; }
+        tr:last-child td { border-bottom: none; }
+        .back-btn { display: block; margin: 24px auto 0 auto; background: #007bff; color: white; border: none; border-radius: 8px; padding: 10px 24px; font-size: 16px; font-weight: bold; text-align: center; cursor: pointer; box-shadow: 0 2px 8px rgba(0,123,255,0.08); transition: background 0.2s; }
+        .back-btn:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Leaderboard - Top Users by Calories Burnt</h2>
+    <table>
+        <tr>
+            <th>Rank</th>
+            <th>Username</th>
+            <th>Total Calories Burnt</th>
+        </tr>
+        {% for user in leaderboard %}
+        <tr {% if session.username == user[0] %}style="background:#e0eafc;"{% endif %}>
+            <td>{{ loop.index }}</td>
+            <td>{{ user[0] }}</td>
+            <td>{{ user[1]|round(2) }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <button class="back-btn" onclick="window.location.href='/profile'">Back to Profile</button>
+</div>
+</body>
+</html>
